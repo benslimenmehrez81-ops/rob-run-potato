@@ -1,0 +1,52 @@
+
+name: Build ROB RUN for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build ROB RUN
+        shell: pwsh
+        run: |
+          dotnet restore .\RobRun.csproj
+          dotnet publish .\RobRun.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o .\publish
+          if (!(Test-Path .\publish\RobRun.exe)) { throw 'EXE missing' }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Create Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { $iscc = Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe' }
+          & $iscc .\installer\RobRun.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer failed' }
+
+      - name: Create Portable ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path .\publish\* -DestinationPath .\dist\ROB-RUN-PORTABLE-WIN64.zip -Force
+
+      - name: Upload ROB RUN
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROB-RUN-Windows-x64
+          path: |
+            dist/Setup.exe
+            dist/ROB-RUN-PORTABLE-WIN64.zip
+          if-no-files-found: error
