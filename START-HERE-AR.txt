@@ -1,0 +1,13 @@
+ROB RUN - POTATO GRAPHICS PRO
+
+مهم: الملف هذا Source Code وليس EXE جاهز. جهازك لا يحتاج SDK أو Python لتشغيل النسخة النهائية، لكن يلزم Build على Windows مرة واحدة. أضفنا GitHub Actions ليبني التطبيق على Windows سحابي.
+
+الخطوات:
+1) ارفع محتويات هذا المجلد إلى GitHub Repository.
+2) افتح Actions.
+3) اختر Build ROB RUN for Windows.
+4) اضغط Run workflow.
+5) بعد نجاح البناء حمّل Artifact اسمه ROB-RUN-Windows-x64.
+6) استعمل Setup.exe للتثبيت أو ROB-RUN-PORTABLE-WIN64.zip للنسخة المحمولة.
+
+النسخة النهائية Self-contained ولا تحتاج .NET Runtime أو SDK أو Python على جهازك.

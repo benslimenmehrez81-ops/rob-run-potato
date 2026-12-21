@@ -1,0 +1,14 @@
+ROB RUN - BUILD WITHOUT SDK ON YOUR PC
+
+Your PC does NOT need Python, .NET SDK, or .NET Runtime to RUN the finished app. The EXE is configured as self-contained. A Windows build runner still needs .NET 8 SDK to CREATE the EXE; the included GitHub Actions workflow does this on a temporary cloud Windows machine.
+
+STEPS:
+1. Create a GitHub repository and upload the contents of this RobRun folder.
+2. Open the repository Actions tab.
+3. Select Build ROB RUN for Windows.
+4. Click Run workflow.
+5. Wait for a successful run.
+6. Download artifact ROB-RUN-Windows-x64 from that run.
+7. Use Setup.exe to install, or ROB-RUN-PORTABLE-WIN64.zip for the portable version.
+
+The EXE and Setup.exe are not included in this source package because this environment has no Windows/.NET build environment.

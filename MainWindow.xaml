@@ -1,0 +1,309 @@
+<Window x:Class="RobRun.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:RobRun.Core"
+        Title="ROB RUN – POTATO GRAPHICS PRO" Width="1320" Height="840" MinWidth="1100" MinHeight="700"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}" FontFamily="Segoe UI Variable, Segoe UI"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" SourceInitialized="Window_SourceInitialized">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+    <!-- Navigation -->
+    <Border Background="{StaticResource Panel}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="22,26,20,20">
+          <TextBlock Text="ROB RUN" FontSize="32" FontWeight="Black" Foreground="{StaticResource Brand}"/>
+          <TextBlock Text="POTATO GRAPHICS PRO" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Accent2}"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="16">
+          <TextBlock Text="{Binding [lbl_language], Source={x:Static core:Loc.I}}" Style="{StaticResource MutedText}" Margin="4,0,0,4"/>
+          <StackPanel Orientation="Horizontal">
+            <Button Content="EN" Tag="en" Click="Lang_Click" Padding="10,4"/>
+            <Button Content="FR" Tag="fr" Click="Lang_Click" Padding="10,4"/>
+            <Button Content="AR" Tag="ar" Click="Lang_Click" Padding="10,4"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="0" IsChecked="True" Checked="Nav_Checked" Content="{Binding [nav_dashboard], Source={x:Static core:Loc.I}}"/>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="1" Checked="Nav_Checked" Content="{Binding [nav_games], Source={x:Static core:Loc.I}}"/>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="2" Checked="Nav_Checked" Content="{Binding [nav_optimize], Source={x:Static core:Loc.I}}"/>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="3" Checked="Nav_Checked" Content="{Binding [nav_benchmark], Source={x:Static core:Loc.I}}"/>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="4" Checked="Nav_Checked" Content="{Binding [nav_requirements], Source={x:Static core:Loc.I}}"/>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="5" Checked="Nav_Checked" Content="{Binding [nav_files], Source={x:Static core:Loc.I}}"/>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="6" Checked="Nav_Checked" Content="{Binding [nav_backups], Source={x:Static core:Loc.I}}"/>
+          <RadioButton Style="{StaticResource Nav}" GroupName="nav" Tag="7" Checked="Nav_Checked" Content="{Binding [nav_tools], Source={x:Static core:Loc.I}}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1" Margin="22">
+      <!-- 0 Dashboard -->
+      <Grid x:Name="Page0">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Text="{Binding [nav_dashboard], Source={x:Static core:Loc.I}}"/>
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="320"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="{Binding [lbl_score], Source={x:Static core:Loc.I}}" Style="{StaticResource MutedText}"/>
+              <TextBlock x:Name="ScoreText" Text="--" FontSize="72" FontWeight="Black" Foreground="{StaticResource Brand}"/>
+              <ProgressBar x:Name="ScoreBar" Maximum="100" Margin="0,4,0,8"/>
+              <TextBlock x:Name="TierText" FontSize="18" FontWeight="SemiBold"/>
+              <TextBlock Text="Heuristic from RAM, VRAM, CPU threads/clock and storage." Style="{StaticResource MutedText}" FontSize="11" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="{Binding [lbl_hardware], Source={x:Static core:Loc.I}}" Style="{StaticResource MutedText}"/>
+              <TextBlock x:Name="HwText" Text="Detecting hardware…" TextWrapping="Wrap" LineHeight="22" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Grid Grid.Row="2">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="{Binding [lbl_games], Source={x:Static core:Loc.I}}" Style="{StaticResource MutedText}"/>
+              <TextBlock x:Name="DashGames" TextWrapping="Wrap" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="{Binding [lbl_reco], Source={x:Static core:Loc.I}}" Style="{StaticResource MutedText}"/>
+              <TextBlock x:Name="RecoText" TextWrapping="Wrap" Margin="0,6,0,14"/>
+              <TextBlock Text="{Binding [lbl_fps], Source={x:Static core:Loc.I}}" Style="{StaticResource MutedText}"/>
+              <TextBlock x:Name="FpsText" Text="Not measured yet — run a benchmark" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <StackPanel Grid.Row="3" Orientation="Horizontal">
+          <Button Content="{Binding [btn_optimize_now], Source={x:Static core:Loc.I}}" Click="OptimizeNow_Click" Padding="26,12" FontSize="15"/>
+          <Button Content="{Binding [btn_restore], Source={x:Static core:Loc.I}}" Click="Undo_Click" Background="{StaticResource Panel2}" Padding="22,12" FontSize="15"/>
+          <Button Content="{Binding [btn_benchmark], Source={x:Static core:Loc.I}}" Click="GoBench_Click" Background="{StaticResource Panel2}" Padding="22,12" FontSize="15"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- 1 Games -->
+      <Grid x:Name="Page1" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="330"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Grid.ColumnSpan="2" Text="{Binding [nav_games], Source={x:Static core:Loc.I}}"/>
+        <ListBox x:Name="GameList" Grid.Row="1" DisplayMemberPath="Name" SelectionChanged="GameList_SelectionChanged" Margin="6"/>
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
+          <TextBox x:Name="GameDetails" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent"/>
+        </Border>
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+          <Button Content="{Binding [btn_rescan], Source={x:Static core:Loc.I}}" Click="Rescan_Click"/>
+          <Button Content="{Binding [btn_add_game], Source={x:Static core:Loc.I}}" Click="AddGame_Click" Background="{StaticResource Panel2}"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- 2 Optimize -->
+      <Grid x:Name="Page2" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="150"/><RowDefinition Height="170"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Text="{Binding [nav_optimize], Source={x:Static core:Loc.I}}"/>
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock x:Name="SelGameOpt" Style="{StaticResource MutedText}"/>
+            <WrapPanel Margin="0,6,0,0">
+              <RadioButton x:Name="RbBalanced" GroupName="mode" Content="{Binding [mode_balanced], Source={x:Static core:Loc.I}}" IsChecked="True" Checked="Mode_Changed"/>
+              <RadioButton x:Name="RbExtreme" GroupName="mode" Content="{Binding [mode_extreme], Source={x:Static core:Loc.I}}" Checked="Mode_Changed"/>
+              <RadioButton x:Name="RbUltra" GroupName="mode" Content="{Binding [mode_ultra], Source={x:Static core:Loc.I}}" Checked="Mode_Changed"/>
+              <RadioButton x:Name="RbCustom" GroupName="mode" Content="{Binding [mode_custom], Source={x:Static core:Loc.I}}" Checked="Mode_Changed"/>
+            </WrapPanel>
+            <WrapPanel x:Name="LevelPanel" Visibility="Collapsed">
+              <RadioButton x:Name="RbL0" GroupName="lvl" Content="NORMAL LOW" IsChecked="True"/>
+              <RadioButton x:Name="RbL1" GroupName="lvl" Content="POTATO"/>
+              <RadioButton x:Name="RbL2" GroupName="lvl" Content="SUPER POTATO"/>
+              <RadioButton x:Name="RbL3" GroupName="lvl" Content="EXTREME POTATO"/>
+              <RadioButton x:Name="RbL4" GroupName="lvl" Content="ULTRA EXTREME POTATO"/>
+            </WrapPanel>
+            <StackPanel Orientation="Horizontal">
+              <Button Content="{Binding [btn_build_plan], Source={x:Static core:Loc.I}}" Click="BuildPlan_Click"/>
+              <Button x:Name="BtnApply" Content="{Binding [btn_apply], Source={x:Static core:Loc.I}}" Click="Apply_Click" IsEnabled="False"/>
+              <Button Content="Load screenshot for preview…" Click="Shot_Click" Background="{StaticResource Panel2}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <DataGrid x:Name="PlanGrid" Grid.Row="2" IsReadOnly="False" Margin="6">
+          <DataGrid.Columns>
+            <DataGridCheckBoxColumn Header="Apply" Binding="{Binding Approved}" IsReadOnly="False"/>
+            <DataGridTextColumn Header="Setting" Binding="{Binding Key}" IsReadOnly="True"/>
+            <DataGridTextColumn Header="Current" Binding="{Binding Current}" IsReadOnly="True"/>
+            <DataGridTextColumn Header="New" Binding="{Binding New}" IsReadOnly="True"/>
+            <DataGridTextColumn Header="Why" Binding="{Binding Reason}" IsReadOnly="True" Width="*"/>
+            <DataGridTextColumn Header="Status" Binding="{Binding Status}" IsReadOnly="True"/>
+          </DataGrid.Columns>
+        </DataGrid>
+        <Border Grid.Row="3" Style="{StaticResource Card}">
+          <TextBox x:Name="OptReport" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent" FontFamily="Consolas"/>
+        </Border>
+        <Border Grid.Row="4" Style="{StaticResource Card}">
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <StackPanel>
+              <TextBlock x:Name="PreviewNote" Text="Graphics preview: load a screenshot to see a SIMULATION of each profile's resolution scale (shadows/effects are not simulated)." Style="{StaticResource MutedText}"/>
+              <StackPanel x:Name="PreviewPanel" Orientation="Horizontal"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- 3 Benchmark -->
+      <Grid x:Name="Page3" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="140"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Text="{Binding [nav_benchmark], Source={x:Static core:Loc.I}}"/>
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock x:Name="SelGameBench" Style="{StaticResource MutedText}"/>
+            <WrapPanel>
+              <RadioButton x:Name="RbBefore" GroupName="ba" IsChecked="True" Content="{Binding [lbl_before], Source={x:Static core:Loc.I}}"/>
+              <RadioButton x:Name="RbAfter" GroupName="ba" Content="{Binding [lbl_after], Source={x:Static core:Loc.I}}"/>
+              <TextBlock Text="Process:" VerticalAlignment="Center" Margin="12,0,0,0"/><TextBox x:Name="BenchProc" Width="190"/>
+              <TextBlock Text="Seconds:" VerticalAlignment="Center"/><TextBox x:Name="BenchSecs" Width="50" Text="30"/>
+              <Button Content="{Binding [btn_run_bench], Source={x:Static core:Loc.I}}" Click="RunBench_Click"/>
+            </WrapPanel>
+            <WrapPanel>
+              <TextBlock Text="PresentMon.exe:" VerticalAlignment="Center"/><TextBox x:Name="PmPath" Width="420"/>
+              <Button Content="Browse…" Click="PmBrowse_Click" Background="{StaticResource Panel2}"/>
+            </WrapPanel>
+            <ProgressBar x:Name="BenchProgress" Margin="4,6"/>
+            <TextBlock x:Name="BenchStatus" Style="{StaticResource MutedText}"/>
+          </StackPanel>
+        </Border>
+        <DataGrid x:Name="BenchGrid" Grid.Row="2" Margin="6">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Run" Binding="{Binding Label}"/>
+            <DataGridTextColumn Header="Game" Binding="{Binding Game}"/>
+            <DataGridTextColumn Header="When" Binding="{Binding When}"/>
+            <DataGridTextColumn Header="Avg FPS" Binding="{Binding FpsText}"/>
+            <DataGridTextColumn Header="1% low" Binding="{Binding LowText}"/>
+            <DataGridTextColumn Header="Frame-time σ" Binding="{Binding StdText}"/>
+            <DataGridTextColumn Header="CPU" Binding="{Binding CpuText}"/>
+            <DataGridTextColumn Header="GPU" Binding="{Binding GpuText}"/>
+            <DataGridTextColumn Header="RAM" Binding="{Binding RamText}"/>
+            <DataGridTextColumn Header="Temp" Binding="{Binding TempText}"/>
+          </DataGrid.Columns>
+        </DataGrid>
+        <Border Grid.Row="3" Style="{StaticResource Card}">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Canvas x:Name="ChartCanvas" SizeChanged="Chart_SizeChanged"/>
+            <TextBlock x:Name="BenchNotes" Grid.Row="1" Style="{StaticResource MutedText}"/>
+          </Grid>
+        </Border>
+        <TextBlock Grid.Row="4" Style="{StaticResource MutedText}" Margin="8,0" FontSize="11"
+                   Text="FPS is only shown when measured by PresentMon. ROB RUN has no calibrated model to estimate FPS before optimizing, so it never invents one. For repeatable results use the same scene, duration and settings each run."/>
+      </Grid>
+
+      <!-- 4 Requirements -->
+      <Grid x:Name="Page4" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Text="{Binding [nav_requirements], Source={x:Static core:Loc.I}}"/>
+        <TextBlock x:Name="ReqSummary" Grid.Row="1" TextWrapping="Wrap" Margin="8,0,8,8"/>
+        <DataGrid x:Name="ReqGrid" Grid.Row="2" Margin="6">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Component" Binding="{Binding Component}"/>
+            <DataGridTextColumn Header="Minimum" Binding="{Binding Minimum}"/>
+            <DataGridTextColumn Header="Recommended" Binding="{Binding Recommended}"/>
+            <DataGridTextColumn Header="Your PC" Binding="{Binding YourPc}" Width="*"/>
+            <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+          </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock x:Name="ReqMissing" Grid.Row="3" TextWrapping="Wrap" Margin="8" Foreground="{StaticResource Bad}"/>
+      </Grid>
+
+      <!-- 5 Files -->
+      <Grid x:Name="Page5" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="180"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Text="{Binding [nav_files], Source={x:Static core:Loc.I}}"/>
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock x:Name="SelGameFiles" Style="{StaticResource MutedText}"/>
+            <WrapPanel>
+              <Button Content="{Binding [btn_generate], Source={x:Static core:Loc.I}}" Click="Generate_Click"/>
+              <Button Content="{Binding [btn_install], Source={x:Static core:Loc.I}}" Click="Install_Click"/>
+              <Button Content="{Binding [btn_remove], Source={x:Static core:Loc.I}}" Click="RemovePkg_Click" Background="{StaticResource Panel2}"/>
+              <Button Content="Mark: works in game" Click="Works_Click" Background="{StaticResource Panel2}"/>
+              <Button Content="Mark: failed in game" Click="Failed_Click" Background="{StaticResource Panel2}"/>
+              <Button Content="Open folder" Click="OpenPotato_Click" Background="{StaticResource Panel2}"/>
+            </WrapPanel>
+            <TextBlock Style="{StaticResource MutedText}" Text="Uses the level chosen on the Optimize page. Generated files live in Documents\ROB RUN\PotatoFiles\&lt;Game&gt;. Nothing is installed until you press Install."/>
+          </StackPanel>
+        </Border>
+        <DataGrid x:Name="PkgGrid" Grid.Row="2" Margin="6">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Game" Binding="{Binding GameName}"/>
+            <DataGridTextColumn Header="Level" Binding="{Binding Level}"/>
+            <DataGridTextColumn Header="Validation" Binding="{Binding Validated}"/>
+            <DataGridTextColumn Header="Tested in game" Binding="{Binding Tested}"/>
+            <DataGridTextColumn Header="State" Binding="{Binding Installed}"/>
+            <DataGridTextColumn Header="Folder" Binding="{Binding Folder}" Width="*"/>
+          </DataGrid.Columns>
+        </DataGrid>
+        <Border Grid.Row="3" Style="{StaticResource Card}">
+          <TextBox x:Name="FileLog" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent" FontFamily="Consolas"/>
+        </Border>
+      </Grid>
+
+      <!-- 6 Backups -->
+      <Grid x:Name="Page6" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Text="{Binding [nav_backups], Source={x:Static core:Loc.I}}"/>
+        <WrapPanel Grid.Row="1">
+          <Button Content="{Binding [btn_restore_sel], Source={x:Static core:Loc.I}}" Click="RestoreSel_Click"/>
+          <Button Content="{Binding [btn_undo_last], Source={x:Static core:Loc.I}}" Click="Undo_Click" Background="{StaticResource Panel2}"/>
+          <Button Content="Delete backup" Click="DeleteBackup_Click" Background="{StaticResource Panel2}"/>
+        </WrapPanel>
+        <DataGrid x:Name="BackupGrid" Grid.Row="2" Margin="6">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="When" Binding="{Binding When}"/>
+            <DataGridTextColumn Header="Game" Binding="{Binding GameName}"/>
+            <DataGridTextColumn Header="Profile" Binding="{Binding Label}"/>
+            <DataGridTextColumn Header="Type" Binding="{Binding Kind}"/>
+            <DataGridTextColumn Header="Contents" Binding="{Binding Summary}" Width="*"/>
+            <DataGridTextColumn Header="State" Binding="{Binding State}"/>
+          </DataGrid.Columns>
+        </DataGrid>
+        <Border Grid.Row="3" Style="{StaticResource Card}">
+          <TextBlock TextWrapping="Wrap" Style="{StaticResource MutedText}"
+            Text="System restore instructions: every change ROB RUN makes is backed up in Documents\ROB RUN\Backups. If the app cannot start, copy the files from a backup folder (manifest.json lists original paths) back to their original locations, or in-game use 'Reset to default' / delete the game's settings file so it regenerates. Windows Game Mode (if enabled by ROB RUN) can be reverted from here or in Settings > Gaming > Game Mode. For a full Windows rollback use System Restore (rstrui.exe)."/>
+        </Border>
+      </Grid>
+
+      <!-- 7 Tools -->
+      <Grid x:Name="Page7" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource H1}" Grid.ColumnSpan="2" Text="{Binding [nav_tools], Source={x:Static core:Loc.I}}"/>
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top">
+              <Button Content="Background apps" Click="BgApps_Click"/>
+              <Button Content="Startup apps" Click="Startup_Click" Background="{StaticResource Panel2}"/>
+              <Button Content="Power plan" Click="Power_Click" Background="{StaticResource Panel2}"/>
+              <Button Content="Enable Game Mode" Click="GameMode_Click" Background="{StaticResource Panel2}"/>
+            </WrapPanel>
+            <TextBox x:Name="ToolsOut" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" BorderThickness="0" Background="Transparent"/>
+          </DockPanel>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top">
+              <TextBlock Text="Profile database (trusted source)" FontWeight="SemiBold"/>
+              <TextBox x:Name="ManifestUrl" ToolTip="HTTPS manifest URL"/>
+              <TextBox x:Name="AllowedHosts" ToolTip="Allowed hosts, comma separated"/>
+              <WrapPanel>
+                <Button Content="Save settings" Click="SaveSettings_Click" Background="{StaticResource Panel2}"/>
+                <Button Content="{Binding [btn_check_updates], Source={x:Static core:Loc.I}}" Click="CheckProfiles_Click"/>
+                <Button Content="{Binding [btn_apply_updates], Source={x:Static core:Loc.I}}" Click="ApplyProfiles_Click"/>
+              </WrapPanel>
+              <TextBlock x:Name="ProfileOut" TextWrapping="Wrap" Style="{StaticResource MutedText}"/>
+              <TextBlock Text="Detailed log" FontWeight="SemiBold" Margin="0,10,0,4"/>
+            </StackPanel>
+            <ListBox x:Name="LogList" FontFamily="Consolas" FontSize="11"/>
+          </DockPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
